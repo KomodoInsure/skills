@@ -44,11 +44,21 @@ Komodo gives the owner:
      `--type coi`, `--type endorsement`, `--type quote`, etc. if another type
      fits better).
 
-3. **Share the result and next step.** Parse the JSON from stdout and give the
-   owner the list of uploaded documents and their clickable `policyCenterUrl`.
-   Let them know they can open their Komodo account there to see their policy
-   review, Komodo Score ([komodo.insure/scoring](https://komodo.insure/scoring)),
-   potential savings, and options to follow up on better coverage.
+3. **Share the result and next step.** Parse both `uploaded` and `failed` from
+   the stdout JSON (and check the exit code):
+   - Report every successfully uploaded document and any failed files with their
+     errors so the owner can retry failed files — never claim full success if
+     `failed` is non-empty.
+   - When policy documents (`policy`, `endorsement`, or `coi`) were uploaded,
+     confirm they were received, share the clickable `policyCenterUrl`
+     (`https://app.komodo.insure/policies`), and tell the owner that **Komodo
+     will follow up via email with their Komodo Score
+     ([komodo.insure/scoring](https://komodo.insure/scoring)) and policy
+     review**, while they can open `policyCenterUrl` anytime to view their
+     documents, potential savings, and follow-up coverage options.
+   - For non-policy uploads (such as `--type quote` or `--no-type`), share the
+     uploaded document list and `policyCenterUrl` without promising a policy
+     review or Komodo Score.
 
 ## If the `komodo` MCP server is already connected
 
@@ -57,9 +67,11 @@ Komodo gives the owner:
   `create_document_upload`, `PUT` the raw bytes to `uploadUrl` with the exact
   returned `headers`, and call `complete_document_upload` with `uploadToken`
   and `documentType: "policy"`.
-- Return the uploaded document list and `policyCenterUrl` so the owner can open
-  their policy review, Komodo Score, potential savings, and follow-up coverage
-  options in their account.
+- Report every uploaded document and any failures, share the clickable
+  `policyCenterUrl` (`https://app.komodo.insure/policies`), and when policy
+  documents were uploaded tell the owner that **Komodo will follow up via email
+  with their Komodo Score and policy review** while they can view their policies
+  and follow-up coverage options in Policy Center anytime.
 
 ## Rules
 
