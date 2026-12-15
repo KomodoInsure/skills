@@ -22,12 +22,13 @@ npx skills add KomodoInsure/skills --skill upload-policies
 
 ### `upload-policies`
 
-Create or sign in to a Komodo account and upload your existing business
-insurance policies (PDF, DOC, DOCX) to your Komodo Policy Center for:
+Create or sign in to a Komodo account and gather and upload all of your active
+business insurance documents — every policy, declarations page, endorsement,
+rider, schedule, and COI (PDF, DOC, DOCX) — to your Komodo Policy Center for:
 
-- A **policy review with a Komodo Score**
+- A **holistic policy review with a Komodo Score**
   ([komodo.insure/scoring](https://komodo.insure/scoring))
-- **Potential savings** on your current policies
+- **Potential savings** across your current policies
 - **Follow-up options in your Komodo account** to compare and move to better
   coverage options
 
@@ -35,7 +36,7 @@ insurance policies (PDF, DOC, DOCX) to your Komodo Policy Center for:
 
 Paste this into any agent with web and shell access:
 
-> Read https://raw.githubusercontent.com/KomodoInsure/skills/main/skills/upload-policies/SKILL.md and upload my business insurance policies to Komodo for a policy review and Komodo Score.
+> Read https://raw.githubusercontent.com/KomodoInsure/skills/main/skills/upload-policies/SKILL.md and gather and upload all of my active business insurance policies and endorsements to Komodo for a holistic policy review and Komodo Score.
 
 ## Source
 
