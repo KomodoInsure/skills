@@ -1,6 +1,6 @@
 ---
 name: upload-policies
-description: Create or sign in to a Komodo account and gather and upload all existing business insurance documents — every active policy, declarations page, endorsement, rider, schedule, and COI (PDF or DOCX recommended; legacy DOC supported for storage) — to Komodo Policy Center for a holistic policy review with a Komodo Score, potential savings, and follow-up options for better coverage. Use when a business owner wants to review current policies, check their Komodo Score, find savings, or import their full business insurance program into Komodo.
+description: Create or sign in to a Komodo account and gather and upload all existing business insurance documents — every active policy, declarations page, endorsement, rider, schedule, and COI (PDF or DOCX only) — to Komodo Policy Center for a holistic policy review with a Komodo Score, potential savings, and follow-up options for better coverage. Use when a business owner wants to review current policies, check their Komodo Score, find savings, or import their full business insurance program into Komodo.
 ---
 
 # Upload all business insurance documents to Komodo for a holistic review
@@ -46,10 +46,9 @@ owner:
    - **Prioritize the current active policy term** and every endorsement
      attached to those active policies. Ask before uploading expired prior-year
      policies.
-   - **File formats (`.pdf` and `.docx` recommended):** Legacy `.doc` files can
-     be stored in Policy Center, but cannot be automatically parsed or
-     classified for a Komodo Score — recommend converting `.doc` policies to
-     `.pdf` or `.docx` before uploading.
+   - **File formats (`.pdf` and `.docx` only):** Legacy `.doc` files are not
+     supported and cannot be uploaded. Skip `.doc` files and ask the owner to
+     convert them to `.pdf` or `.docx` before uploading.
    - **Safely inspect `.zip` archives:** Brokers frequently send a `.zip`
      bundle containing policies and endorsements. Treat archive entries as
      untrusted data: inspect the file list first, reject path traversal
@@ -79,8 +78,8 @@ owner:
    npx -y @komodoinsure/cli@latest upload <approved-file-or-folder...> --no-type --json
    ```
 
-   Pass `--dry-run --no-type --json` first to preview matched files, `skipped`
-   files, and `warnings` before authenticating or uploading.
+   Pass `--dry-run --no-type --json` first to preview matched files and
+   `skipped` files before authenticating or uploading.
    - Passing `--no-type` lets Komodo's automatic classifier label each policy,
      endorsement, COI, quote, and application accurately across both current
      and earlier CLI versions. Only pass `--type policy`, `--type endorsement`,
@@ -94,33 +93,31 @@ owner:
    - Once the owner approves in the browser, the CLI uploads each file directly
      to Policy Center storage with SHA-256 verification.
 
-3. **Share the result, warnings, skipped files, and next step.** Parse
-   `uploaded`, `failed`, `skipped`, `warnings`, `error`, and `nextStep` from
-   the stdout JSON (and check the exit code):
+3. **Share the result, skipped files, and next step.** Parse `uploaded`,
+   `failed`, `skipped`, `error`, and `nextStep` from the stdout JSON (and check
+   the exit code):
    - Report every successfully uploaded document, any `failed` files with their
-     errors so the owner can retry, any `warnings` (such as legacy `.doc` files
-     that need PDF/DOCX conversion for automated review), and any `skipped`
-     files (such as `.zip` archives, scanned `.png`/`.jpg` images, or `.xlsx`
-     schedules) so nothing important is silently missed — never claim full
-     success if `failed` is non-empty or `error` is present.
+     errors so the owner can retry, and any `skipped` files (such as legacy
+     `.doc` files that must be converted to `.pdf` or `.docx`, `.zip` archives,
+     scanned `.png`/`.jpg` images, or `.xlsx` schedules) so nothing important is
+     silently missed — never claim full success if `failed` is non-empty or
+     `error` is present.
    - **Accurate review expectations:**
      - When explicit policy documents (`--type policy`, `--type endorsement`,
-       `--type coi`) were uploaded as `.pdf`/`.docx`, confirm they were
-       received and tell the owner **Komodo is reviewing them and will follow
-       up via email with their Komodo Score
-       ([komodo.insure/scoring](https://komodo.insure/scoring)) and holistic
-       policy review**, while they can open `policyCenterUrl`
+       `--type coi`) were uploaded, confirm they were received and tell the
+       owner **Komodo is reviewing them and will follow up via email with their
+       Komodo Score ([komodo.insure/scoring](https://komodo.insure/scoring)) and
+       holistic policy review**, while they can open `policyCenterUrl`
        (`https://app.komodo.insure/policies`) anytime for documents, potential
        savings, and follow-up coverage options.
-     - When untyped/auto-classified `.pdf`/`.docx` documents were uploaded
-       (`--no-type`), tell the owner **Komodo is processing and classifying the
-       uploaded documents, and once their policies are identified and reviewed,
-       Komodo will follow up via email with their Komodo Score and holistic
-       policy review** (plus share `policyCenterUrl`).
-     - If only legacy `.doc` files or explicitly non-policy types (such as
-       `--type quote`) were uploaded, confirm storage in `policyCenterUrl`
-       without promising a policy review or Komodo Score (and advise converting
-       `.doc` files to PDF or DOCX for automated review).
+     - When untyped/auto-classified documents were uploaded (`--no-type`), tell
+       the owner **Komodo is processing and classifying the uploaded documents,
+       and once their policies are identified and reviewed, Komodo will follow
+       up via email with their Komodo Score and holistic policy review** (plus
+       share `policyCenterUrl`).
+     - If only explicitly non-policy types (such as `--type quote`) were
+       uploaded, confirm storage in `policyCenterUrl` without promising a policy
+       review or Komodo Score.
    - If you spotted any missing policies or endorsements during Step 1, remind
      the owner they can add them anytime for a complete review.
 
@@ -131,19 +128,20 @@ owner:
   filenames).
 - Gather the owner's full set of active business insurance policies,
   declarations pages, endorsements, riders, schedules, and COIs following the
-  same permission, exclusion, `.zip` safety, `.doc` warning, and explicit
-  owner-approval rules above.
-- For each approved local `.pdf` or `.docx` file (or `.doc` for storage),
-  compute its byte length and base64 SHA-256 digest, call
-  `create_document_upload`, `PUT` the raw bytes to `uploadUrl` with the exact
-  returned `headers`, and call `complete_document_upload` with `uploadToken` —
-  omitting `documentType` so Komodo auto-classifies each document, or passing
-  the exact matching type (`"policy"`, `"endorsement"`, `"coi"`, etc.) when
-  known.
-- Report every uploaded document, any failures, warnings (`.doc`), or skipped
-  files, and any missing policies/endorsements you noticed; share
-  `policyCenterUrl` (`https://app.komodo.insure/policies`) and use the same
-  accurate review/classification expectation wording as Step 3 above.
+  same permission, exclusion, `.zip` safety, `.pdf`/`.docx`-only format, and
+  explicit owner-approval rules above (skip any legacy `.doc` files and ask the
+  owner to convert them to `.pdf` or `.docx` before uploading).
+- For each approved local `.pdf` or `.docx` file, compute its byte length and
+  base64 SHA-256 digest, call `create_document_upload`, `PUT` the raw bytes to
+  `uploadUrl` with the exact returned `headers`, and call
+  `complete_document_upload` with `uploadToken` — omitting `documentType` so
+  Komodo auto-classifies each document, or passing the exact matching type
+  (`"policy"`, `"endorsement"`, `"coi"`, etc.) when known.
+- Report every uploaded document, any failures or skipped files (including any
+  legacy `.doc` files that need conversion), and any missing
+  policies/endorsements you noticed; share `policyCenterUrl`
+  (`https://app.komodo.insure/policies`) and use the same accurate
+  review/classification expectation wording as Step 3 above.
 
 ## Rules
 
