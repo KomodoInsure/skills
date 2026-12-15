@@ -27,6 +27,9 @@ owner:
 
 ## Zero-setup path (any agent with shell access)
 
+_(No shell or code execution access — e.g., bare Claude.ai or ChatGPT? Skip to
+[If you do not have shell or code execution access](#if-you-do-not-have-shell-or-code-execution-access).)_
+
 1. **Gather all business insurance documents (with owner approval).** Aim for a
    complete set across every active line of coverage — not just a single
    declarations page:
@@ -123,6 +126,10 @@ owner:
 
 ## If the `komodo` MCP server is already connected
 
+_(Requires shell or HTTP `PUT` capability to upload raw file bytes to
+`uploadUrl`; if you cannot issue HTTP `PUT` requests, use
+[If you do not have shell or code execution access](#if-you-do-not-have-shell-or-code-execution-access).)_
+
 - Call `list_documents` first and follow `nextCursor` until `null` to inspect
   all existing Policy Center documents (don't skip solely on generic
   filenames).
@@ -142,6 +149,35 @@ owner:
   policies/endorsements you noticed; share `policyCenterUrl`
   (`https://app.komodo.insure/policies`) and use the same accurate
   review/classification expectation wording as Step 3 above.
+
+## If you do not have shell or code execution access
+
+If you are running in a chat client without shell or code execution (such as
+bare Claude.ai or ChatGPT), do not try to run `npx` or walk the owner through
+manual MCP server setup. Instead:
+
+1. **Help the owner gather the complete set of documents.** If you have access
+   to connected email, Drive, or workspace tools (ask permission first), help
+   locate every active business insurance policy, declarations page,
+   endorsement, rider, schedule, and COI (`.pdf` or `.docx` only — skip legacy
+   `.doc` files and ask the owner to convert them; exclude personal insurance).
+   Otherwise, give the owner a short checklist of the active business policies
+   and endorsements to pull together.
+2. **Point them to the two ways to send their documents to Komodo:**
+   - **Upload manually in Komodo Policy Center:** Go to
+     [app.komodo.insure/policies](https://app.komodo.insure/policies) (sign in
+     or create a free account with a work email, or start at
+     [komodo.insure/scoring](https://komodo.insure/scoring)) and upload all
+     `.pdf` and `.docx` policy and endorsement files directly.
+   - **Email them to Komodo:** Attach or forward the policy and endorsement
+     documents from their work email to
+     [support@komodo.insure](mailto:support@komodo.insure) so the Komodo team
+     can add them and start the review.
+3. **Set expectations:** Let the owner know that once their policies and
+   endorsements are received, Komodo will review their coverage and follow up
+   via email with their **Komodo Score**
+   ([komodo.insure/scoring](https://komodo.insure/scoring)), potential savings,
+   and follow-up options in their account.
 
 ## Rules
 
